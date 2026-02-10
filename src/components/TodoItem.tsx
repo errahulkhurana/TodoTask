@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useState } from 'react';
+import React, { memo, useCallback, useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -21,6 +21,10 @@ const TodoItem = memo(({ todo, onToggle, onDelete, onEdit }: Props) => {
   const [isEditing, setIsEditing] = useState(false);
   const [itemText, setItemText] = useState(todo.text);
   const scaleAnim = React.useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    setItemText(todo.text);
+  }, [todo.text]);
 
   /* scale animation for better UX  */
   const handlePress = useCallback(() => {
